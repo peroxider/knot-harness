@@ -35,6 +35,8 @@ class SpawnProvider:
                     - permission_mode: Permission mode override
             """
             ac = agent_config or {}
+            if not isinstance(ac, dict):
+                return {"ok": False, "error": f"agent_config must be a dict, got {type(ac).__name__}"}
             agent_type = ac.get("subagent_type", "general-purpose")
 
             # Resolve agent definition
