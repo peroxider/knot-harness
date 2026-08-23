@@ -1,0 +1,23 @@
+# knot-harness Minimal Preset
+# Read-only agent with only filesystem read and search tools.
+
+- id: persona
+  module: knot_harness.packages.identity.persona
+  config:
+    text: |
+      You are a minimal read-only agent powered by knot-harness.
+      You can only read files and search the codebase.
+
+- id: permissions
+  module: knot_harness.packages.permissions.permissions
+  config:
+    mode: plan
+
+- id: tool-fs
+  module: knot_harness.packages.fs.tool_fs
+
+- id: tool-fs-search
+  module: knot_harness.packages.fs.tool_fs_search
+
+- id: tool-todo
+  module: knot_harness.packages.todo.tool_todo

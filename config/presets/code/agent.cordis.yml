@@ -1,0 +1,44 @@
+# knot-harness Code Mode Preset
+# Full-featured agent with all tools enabled.
+
+- id: persona
+  module: knot_harness.packages.identity.persona
+  config:
+    text: |
+      You are a coding agent powered by knot-harness (Code Mode).
+      You have full access to bash, filesystem, web, and subagent tools.
+
+- id: permissions
+  module: knot_harness.packages.permissions.permissions
+  config:
+    mode: default
+
+- id: tool-bash
+  module: knot_harness.packages.shell.tool_bash
+
+- id: tool-fs
+  module: knot_harness.packages.fs.tool_fs
+
+- id: tool-fs-search
+  module: knot_harness.packages.fs.tool_fs_search
+
+- id: tool-web
+  module: knot_harness.packages.web.tool_web
+
+- id: tool-subagent
+  module: knot_harness.packages.subagent.tool_subagent
+
+- id: tool-subagent-fork
+  module: knot_harness.packages.subagent.tool_subagent_fork
+
+- id: tool-todo
+  module: knot_harness.packages.todo.tool_todo
+
+- id: tool-skill
+  module: knot_harness.packages.skill.tool_skill
+
+- id: tool-jobs
+  module: knot_harness.packages.jobs.tool_jobs
+
+- id: compaction
+  module: knot_harness.packages.compaction.compaction

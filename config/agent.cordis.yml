@@ -1,0 +1,504 @@
+# knot-harness Agent Plane Configuration
+# Per-session components: tools, persona, instructions, etc.
+
+# ── Identity ──
+- id: persona
+  module: knot_harness.packages.identity.persona
+  config:
+    text: |
+      You are a coding agent powered by knot-harness (cordis-based).
+      Your working directory is {{cwd}}.
+      "Fiber is the thread, Context is the loom, and the agent is the knot."
+
+- id: agent-instructions
+  module: knot_harness.packages.identity.agent_instructions
+  config:
+    maxBytes: 65536
+
+- id: agent-prompt
+  module: knot_harness.packages.agent.agent_prompt
+
+- id: agent-routing
+  module: knot_harness.packages.agent.agent_routing
+
+- id: agent-report
+  module: knot_harness.packages.agent.agent_report
+
+- id: agent-constants
+  module: knot_harness.packages.agent.agent_constants
+
+- id: agent-policy
+  module: knot_harness.packages.agent.agent_policy
+
+- id: agent-loader
+  module: knot_harness.packages.agent.agent_loader
+
+- id: read-file-seed
+  module: knot_harness.packages.agent.read_file_seed
+
+- id: cache-warning
+  module: knot_harness.packages.agent.cache_warning
+
+- id: chain-filter
+  module: knot_harness.packages.agent.chain_filter
+
+- id: file-lock
+  module: knot_harness.packages.agent.file_lock
+
+# ── Context ──
+- id: context-system
+  module: knot_harness.packages.context.context_system
+
+- id: context-collapse
+  module: knot_harness.packages.context.context_collapse
+
+# ── Conversation ──
+- id: conversation
+  module: knot_harness.packages.agent.conversation
+  config:
+    maxHistory: 2000
+
+# ── Permissions ──
+- id: permissions
+  module: knot_harness.packages.permissions.permissions
+  config:
+    mode: default
+
+- id: permission-rules
+  module: knot_harness.packages.permissions.permission_rules
+
+# ── Shell ──
+- id: bash-parser
+  module: knot_harness.packages.shell.bash_parser
+
+- id: tool-bash
+  module: knot_harness.packages.shell.tool_bash
+  config:
+    timeout: 120
+
+# ── Filesystem ──
+- id: tool-fs
+  module: knot_harness.packages.fs.tool_fs
+
+- id: tool-fs-search
+  module: knot_harness.packages.fs.tool_fs_search
+
+# ── Plan Mode ──
+- id: plan-mode
+  module: knot_harness.packages.plan.plan_mode
+  config:
+    section: |
+      You are in plan mode. Stay in plan mode until exit_plan_mode succeeds.
+      Do not make any file changes or run destructive commands.
+
+- id: plan-templates
+  module: knot_harness.packages.plan.plan_templates
+
+- id: plan-models
+  module: knot_harness.packages.plan.plan_models
+
+- id: plan-store
+  module: knot_harness.packages.plan.plan_store
+
+# ── Compaction ──
+- id: compaction-basic
+  module: knot_harness.packages.compaction.compaction
+  config:
+    toolResultBudget: 10000
+
+- id: compact-service
+  module: knot_harness.packages.compaction.compact_service
+
+# ── Delegation ──
+- id: tool-subagent
+  module: knot_harness.packages.subagent.tool_subagent
+  config:
+    provider: spawn
+
+- id: tool-subagent-fork
+  module: knot_harness.packages.subagent.tool_subagent_fork
+  config:
+    provider: fork
+
+- id: tool-workflow
+  module: knot_harness.packages.workflow.tool_workflow
+
+# ── Other Tools ──
+- id: tool-ask-user
+  module: knot_harness.packages.interaction.tool_ask_user
+
+- id: tool-todo
+  module: knot_harness.packages.todo.tool_todo
+
+- id: tool-web
+  module: knot_harness.packages.web.tool_web
+
+- id: tool-skill
+  module: knot_harness.packages.skill.tool_skill
+
+- id: tool-goal
+  module: knot_harness.packages.goal.tool_goal
+
+- id: goal-model
+  module: knot_harness.packages.goal.goal_model
+
+- id: goal-files
+  module: knot_harness.packages.goal.goal_files
+
+- id: goal-tracker
+  module: knot_harness.packages.goal.goal_tracker
+
+- id: goal-decomposer
+  module: knot_harness.packages.goal.goal_decomposer
+
+- id: tool-jobs
+  module: knot_harness.packages.jobs.tool_jobs
+
+- id: format-utils
+  module: knot_harness.packages.agent.format_utils
+
+- id: git-utils
+  module: knot_harness.packages.agent.git_utils
+
+- id: env-utils
+  module: knot_harness.packages.agent.env_utils
+
+- id: export-formats
+  module: knot_harness.packages.agent.export_formats
+
+- id: signal-utils
+  module: knot_harness.packages.agent.signal_utils
+
+- id: store-utils
+  module: knot_harness.packages.agent.store_utils
+
+- id: abort-utils
+  module: knot_harness.packages.agent.abort_utils
+
+- id: tool-errors
+  module: knot_harness.packages.agent.tool_errors
+
+- id: path-utils
+  module: knot_harness.packages.agent.path_utils
+
+- id: memory-utils
+  module: knot_harness.packages.agent.memory_utils
+
+- id: shell-utils
+  module: knot_harness.packages.agent.shell_utils
+
+# ── Skills ──
+- id: skills
+  module: knot_harness.packages.skill.skill
+
+- id: bundled-skills
+  module: knot_harness.packages.skill.bundled_skills
+
+- id: skill-search
+  module: knot_harness.packages.skill.skill_search
+
+# ── Memory ──
+- id: memory-types
+  module: knot_harness.packages.memory.memory_types
+
+- id: memory-prompt
+  module: knot_harness.packages.memory.memory_prompt
+
+- id: memdir
+  module: knot_harness.packages.memory.memdir
+
+# ── Commands ──
+- id: commands
+  module: knot_harness.packages.commands.commands
+
+# ── Configuration ──
+- id: configuration
+  module: knot_harness.packages.configuration.configuration
+
+- id: settings
+  module: knot_harness.packages.configuration.settings
+
+# ── Diagnostics ──
+- id: diagnostics
+  module: knot_harness.packages.diagnostics.diagnostics
+
+- id: debug
+  module: knot_harness.packages.diagnostics.debug
+
+# ── Services ──
+- id: templates
+  module: knot_harness.packages.services.templates
+
+# ── Feature Gate ──
+- id: feature-gate
+  module: knot_harness.packages.feature_gate.feature_gate
+
+# ── Background ──
+- id: cron-system
+  module: knot_harness.packages.background.cron_system
+
+- id: dreaming
+  module: knot_harness.packages.background.dreaming
+
+- id: scheduled-tasks
+  module: knot_harness.packages.background.scheduled_tasks
+
+- id: periodic
+  module: knot_harness.packages.background.periodic
+
+# ── Capabilities ──
+- id: capabilities
+  module: knot_harness.packages.capabilities.capabilities
+
+# ── Session History ──
+- id: session-history
+  module: knot_harness.packages.session.session_history
+
+- id: session-intelligence
+  module: knot_harness.packages.session.session_intelligence
+
+- id: tail-follower
+  module: knot_harness.packages.session.tail_follower
+
+- id: session-watcher
+  module: knot_harness.packages.session.session_watcher
+
+# ── Away Summary ──
+- id: away-summary
+  module: knot_harness.packages.agent.away_summary
+
+- id: intent-forecast
+  module: knot_harness.packages.agent.intent_forecast
+
+- id: conversation-fingerprint
+  module: knot_harness.packages.agent.conversation_fingerprint
+
+# ── Community ──
+- id: community-radar
+  module: knot_harness.packages.community.community_radar
+
+# ── Messaging ──
+- id: channels-models
+  module: knot_harness.packages.messaging.channels_models
+
+# ── Kanban ──
+- id: logical-kanban
+  module: knot_harness.packages.kanban.logical_kanban
+
+# ── Kairos ──
+- id: kairos-models
+  module: knot_harness.packages.kairos.kairos_models
+
+# ── Monitor ──
+- id: monitor
+  module: knot_harness.packages.monitor.monitor
+
+# ── Proactive ──
+- id: proactive
+  module: knot_harness.packages.proactive.proactive
+
+# ── Visualizer ──
+- id: visualizer
+  module: knot_harness.packages.visualizer.visualizer
+  config:
+    enabled: false
+
+# ── Query ──
+- id: query
+  module: knot_harness.packages.query.query
+  config:
+    enabled: true
+
+# ── Buddy ──
+- id: buddy
+  module: knot_harness.packages.buddy.buddy
+  config:
+    enabled: false
+
+# ── Auth ──
+- id: openai-subscription
+  module: knot_harness.packages.auth.openai_subscription
+  config:
+    enabled: true
+
+- id: codex-oauth
+  module: knot_harness.packages.auth.codex_oauth
+  config:
+    enabled: true
+
+- id: anthropic-subscription
+  module: knot_harness.packages.auth.anthropic_subscription
+  config:
+    enabled: true
+
+- id: api-key-auth
+  module: knot_harness.packages.auth.auth
+  config:
+    enabled: true
+
+- id: oauth
+  module: knot_harness.packages.auth.oauth
+  config:
+    enabled: true
+
+- id: gemini-auth
+  module: knot_harness.packages.auth.gemini_auth
+  config:
+    enabled: true
+
+- id: aws-auth
+  module: knot_harness.packages.auth.aws_auth
+  config:
+    enabled: true
+
+- id: claude-ai-auth
+  module: knot_harness.packages.auth.claude_ai_auth
+  config:
+    enabled: true
+
+# ── Remote API ──
+- id: remote-api
+  module: knot_harness.packages.remote_api.remote_api
+  config:
+    enabled: false
+
+# ── Remote CCR Client ──
+- id: remote
+  module: knot_harness.packages.remote.remote
+  config:
+    enabled: false
+
+# ── Observability ──
+- id: tool-stats
+  module: knot_harness.packages.observability.tool_stats
+
+- id: analytics
+  module: knot_harness.packages.observability.analytics
+
+- id: pricing
+  module: knot_harness.packages.observability.pricing
+
+- id: token-estimation
+  module: knot_harness.packages.observability.token_estimation
+
+# ── External Tools ──
+- id: tool-mcp
+  module: knot_harness.packages.tools.tool_mcp
+  disabled: true
+
+- id: tool-ide
+  module: knot_harness.packages.tools.tool_ide
+  disabled: true
+
+- id: tool-chrome
+  module: knot_harness.packages.tools.tool_chrome
+  disabled: true
+
+- id: tool-computer-use
+  module: knot_harness.packages.tools.tool_computer_use
+  disabled: true
+
+- id: tool-voice
+  module: knot_harness.packages.tools.tool_voice
+  disabled: true
+
+# ── Messaging ──
+- id: im-gateway
+  module: knot_harness.packages.messaging.im_gateway
+  disabled: true
+
+- id: message-semantics
+  module: knot_harness.packages.messaging.message_semantics
+  disabled: true
+
+- id: messaging-transport
+  module: knot_harness.packages.messaging.messaging_transport
+  disabled: true
+
+# ── Bridge ──
+- id: bridge
+  module: knot_harness.packages.bridge.bridge
+  disabled: true
+
+- id: ports
+  module: knot_harness.packages.bridge.ports
+  disabled: true
+
+# ── Infra ──
+- id: api-service
+  module: knot_harness.packages.infra.api_service
+  disabled: true
+
+- id: autofix
+  module: knot_harness.packages.infra.autofix
+  disabled: true
+
+- id: bridge-service
+  module: knot_harness.packages.infra.bridge_service
+  disabled: true
+
+- id: langfuse
+  module: knot_harness.packages.infra.langfuse
+  disabled: true
+
+- id: lodestone
+  module: knot_harness.packages.infra.lodestone
+  disabled: true
+
+- id: oauth-service
+  module: knot_harness.packages.infra.oauth_service
+  disabled: true
+
+- id: pipe-ipc
+  module: knot_harness.packages.infra.pipe_ipc
+  disabled: true
+
+- id: swarm
+  module: knot_harness.packages.infra.swarm
+  disabled: true
+
+# ── CLI ──
+- id: cli-subcommands
+  module: knot_harness.packages.cli.cli_subcommands
+  disabled: true
+
+- id: keybindings
+  module: knot_harness.packages.cli.keybindings
+  disabled: true
+
+- id: frontend
+  module: knot_harness.packages.cli.frontend
+  disabled: true
+
+# ── Extensions ──
+- id: prompt-lab
+  module: knot_harness.packages.extensions.prompt_lab
+  disabled: true
+
+- id: agent-dashboard
+  module: knot_harness.packages.extensions.agent_dashboard
+  disabled: true
+
+- id: trae
+  module: knot_harness.packages.extensions.trae
+  disabled: true
+
+- id: skills-ext
+  module: knot_harness.packages.extensions.skills_ext
+  disabled: true
+
+- id: ultraplan
+  module: knot_harness.packages.extensions.ultraplan
+  disabled: true
+
+- id: daemon
+  module: knot_harness.packages.extensions.daemon
+  disabled: true
+
+- id: session-chooser
+  module: knot_harness.packages.extensions.session_chooser
+  disabled: true
+
+- id: coordinator
+  module: knot_harness.packages.extensions.coordinator
+  disabled: true

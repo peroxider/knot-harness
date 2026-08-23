@@ -1,0 +1,121 @@
+# knot-harness Host Plane Configuration
+# Process-level singletons shared across all agent sessions.
+
+# ── Kernel: Hook Registry ──
+- id: hooks
+  module: knot_harness.packages.hooks.hooks
+
+# ── Hook Configuration ──
+- id: hook-config
+  module: knot_harness.packages.hooks.hook_config
+
+# ── Boot: Cmdline ──
+- id: cmdline
+  module: knot_harness.packages.boot.cmdline.cmdline
+
+# ── Sandbox ──
+- id: sandbox
+  module: knot_harness.packages.sandbox.sandbox
+  config:
+    workspace: "{{cwd}}"
+
+# ── Approval ──
+- id: approval
+  module: knot_harness.packages.approval.approval
+  config:
+    rules: {}
+
+# ── LLM Base Interface ──
+- id: llm-base
+  module: knot_harness.packages.llm.llm_base
+
+# ── LLM Registry ──
+- id: llm
+  module: knot_harness.packages.llm.llm
+
+# ── Tool Registry (cordis pipeline) ──
+- id: tools
+  module: knot_harness.packages.tools.tools
+
+# ── Session Management ──
+- id: session
+  module: knot_harness.packages.session.session
+
+# ── Persistence (JSONL) ──
+- id: persistence
+  module: knot_harness.packages.persistence.persistence
+  config:
+    directory: ".knot-sessions"
+
+# ── Agent Model Registry ──
+- id: agent-models
+  module: knot_harness.packages.agent.agent_model
+
+# ── Subagent Registry ──
+- id: subagents
+  module: knot_harness.packages.subagent.subagent
+
+# ── Agent Loop ──
+- id: agent-loop
+  module: knot_harness.packages.agent_loop.agent_loop
+  config:
+    max_steps: 30
+
+# ── LLM Providers ──
+- id: llm-deepseek
+  module: knot_harness.packages.llm.llm_deepseek
+  disabled: true
+  config:
+    api_key: ""
+
+- id: llm-anthropic
+  module: knot_harness.packages.llm.llm_anthropic
+  config:
+    api_key: ""
+    model: "MiniMax-M3"
+    base_url: "https://api.minimaxi.com/anthropic"
+    auth_token: "REDACTED-MINIMAX-TOKEN"
+
+- id: llm-openai
+  module: knot_harness.packages.llm.llm_openai
+  disabled: true
+  config:
+    api_key: ""
+
+# ── Additional LLM Providers ──
+- id: llm-gemini
+  module: knot_harness.packages.llm.llm_gemini
+  disabled: true
+
+- id: llm-native
+  module: knot_harness.packages.llm.llm_native
+  disabled: true
+
+- id: llm-media
+  module: knot_harness.packages.llm.llm_media
+  disabled: true
+
+- id: llm-multimodel
+  module: knot_harness.packages.llm.llm_multimodel
+  disabled: true
+
+- id: provider-cmd
+  module: knot_harness.packages.llm.provider_cmd
+  disabled: true
+
+# ── TUI ──
+- id: tui
+  module: knot_harness.packages.tui.tui
+
+# ── HMR (Hot Module Reload) ──
+- id: hmr
+  module: knot_harness.packages.hmr.hmr
+  config:
+    agent_config_path: "{{install_dir}}/config/agent.cordis.yml"
+    debounce_seconds: 1.0
+
+# ── Boot: Runner ──
+- id: runner
+  module: knot_harness.packages.boot.runner.runner
+  config:
+    config_dir: "{{install_dir}}/config"
