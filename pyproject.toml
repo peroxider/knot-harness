@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knot-harness"
+version = "0.1.0"
+description = "A cordis-based declarative agent system — converts clawcodex subsystems into composable python-cordis plugins."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "python-cordis>=0.1.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["knot_harness", "knot_harness.*", "packages", "packages.*", "packages.*.*", "packages.*.*.*", "packages.*.*.*.*"]
+
+[tool.setuptools.package-dir]
+"knot_harness" = "."
+"packages" = "packages"

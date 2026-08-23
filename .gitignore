@@ -1,0 +1,135 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.project
+.pydevproject
+.settings/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+coverage.json
+*.coverage
+htmlcov/
+.tox/
+.nox/
+.local-ci/
+.package-smoke/
+.release-smoke/
+# MyPy
+.mypy_cache/
+.ruff_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.Identifier
+
+# Project specific
+archive/
+*.log
+
+# Agent-local designs, specifications, experiments, and generated artifacts
+/.scratch/
+
+# Sensitive files - NEVER COMMIT
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.secret
+secrets.json
+credentials.json
+.secrets/
+
+# Claude Code specific
+.agents/
+.claude/
+/.codex/
+CLAUDE.md
+
+# Claude Code personal settings
+CLAUDE.local.md
+
+# TypeScript / Node.js
+node_modules/
+jspm_packages/
+bower_components/
+
+# TypeScript build output
+dist/
+build/
+out/
+*.tsbuildinfo
+.tsbuildinfo
+
+# TypeScript/JavaScript caches
+.npm
+.yarn/
+.yarn-integrity
+.pnp.*
+.parcel-cache/
+.next/
+.nuxt/
+.cache/
+.turbo/
+.rollup.cache/
+.vite/
+.svelte-kit/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Coverage and test output
+coverage/
+*.lcov
+.nyc_output/
+
+# Editor / misc
+*.tgz
+.eslintcache
+.stylelintcache
+
+# MCP config
+.mcp.json
+/.tmp/
+/deliverables/
+/packages/.knot-sessions/
+/.knot-sessions/
