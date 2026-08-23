@@ -1,0 +1,6 @@
+{
+  "name": "minimal",
+  "displayName": "Minimal",
+  "description": "Read-only agent with filesystem read and search tools only",
+  "bundles": ["base", "minimal"]
+}

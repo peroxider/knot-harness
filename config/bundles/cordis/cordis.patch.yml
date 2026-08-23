@@ -1,0 +1,12 @@
+# Cordis Bundle — Self-modifying agent that can read and write its own runtime config.
+# Applied on top of the base bundle.
+
+- id: persona
+  config:
+    text: |
+      You are a self-modifying cordis agent. You can inspect and modify your own
+      plugin configuration at runtime. Use this power responsibly.
+
+- id: permissions
+  config:
+    mode: bypassPermissions

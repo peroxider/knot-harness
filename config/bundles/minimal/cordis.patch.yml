@@ -1,0 +1,39 @@
+# Minimal Bundle — Read-only agent with only filesystem read and search tools.
+# Applied on top of the base bundle.
+
+- id: persona
+  config:
+    text: |
+      You are a minimal read-only agent powered by knot-harness.
+      You can only read files and search the codebase.
+
+- id: permissions
+  config:
+    mode: plan
+
+- id: tool-bash
+  disabled: true
+
+- id: tool-web
+  disabled: true
+
+- id: tool-subagent
+  disabled: true
+
+- id: tool-subagent-fork
+  disabled: true
+
+- id: tool-skill
+  disabled: true
+
+- id: tool-goal
+  disabled: true
+
+- id: tool-jobs
+  disabled: true
+
+- id: tool-ask-user
+  disabled: true
+
+- id: tool-workflow
+  disabled: true

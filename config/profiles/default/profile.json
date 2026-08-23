@@ -1,0 +1,7 @@
+{
+  "name": "default",
+  "displayName": "Default",
+  "description": "Full-featured agent with all tools enabled",
+  "bundles": ["base"],
+  "default": true
+}

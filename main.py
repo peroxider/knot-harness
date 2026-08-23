@@ -34,6 +34,11 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=30, help="Maximum agent steps")
     parser.add_argument("--cwd", default=os.getcwd(), help="Working directory")
     parser.add_argument("--tui", action="store_true", help="Use Textual TUI instead of plain REPL")
+    parser.add_argument("--patch", action="append", default=[], help="Patch overlay file (can be specified multiple times)")
+    parser.add_argument("--profile", default=None, help="Profile to use (overrides --preset for profile-based loading)")
+    parser.add_argument("--verify", action="store_true", default=True, help="Verify startup health (default)")
+    parser.add_argument("--no-verify", action="store_false", dest="verify", help="Skip startup verification")
+    parser.add_argument("--dump-config", action="store_true", help="Dump resolved config as YAML and exit")
     args = parser.parse_args()
 
     # 1. Create Host context and provide launcher args before any plugin mounts
@@ -47,16 +52,15 @@ def main() -> None:
     host_config_path = os.path.join(config_dir, "config", "host.cordis.yml")
     host_config = load_file(host_config_path)
 
-    # Resolve {{cwd}} and {{install_dir}} interpolation
+    # Resolve template expressions in host config
+    from knot_harness.packages.config_expressions.config_expressions import (
+        ExpressionResolver,
+    )
+    resolver = ExpressionResolver()
+    context = {"cwd": args.cwd, "install_dir": config_dir}
     for entry in host_config:
         if entry.get("config") is not None:
-            cfg = entry["config"]
-            for key, val in cfg.items():
-                if isinstance(val, str):
-                    if "{{cwd}}" in val:
-                        cfg[key] = val.replace("{{cwd}}", args.cwd)
-                    if "{{install_dir}}" in val:
-                        cfg[key] = cfg[key].replace("{{install_dir}}", config_dir)
+            entry["config"] = resolver.resolve_config(entry["config"], context)
 
     # 3. Start the plugin tree — filter disabled entries, then delegate to runner
     active_config = [e for e in host_config if not e.get("disabled", False)]

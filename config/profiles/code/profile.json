@@ -1,0 +1,6 @@
+{
+  "name": "code",
+  "displayName": "Code",
+  "description": "Coding-focused agent with full tool access",
+  "bundles": ["base", "code"]
+}

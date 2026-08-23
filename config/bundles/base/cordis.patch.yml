@@ -1,0 +1,6 @@
+# Base Bundle — No overrides needed.
+# The full base configuration is provided by agent.cordis.yml.
+# This bundle exists as a marker so the default profile has a bundle to reference.
+# When using compose_with_base(), agent.cordis.yml is loaded as the root
+# and bundle patches are applied on top.
+[]

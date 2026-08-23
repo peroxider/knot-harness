@@ -1,0 +1,12 @@
+# Code Bundle — Overrides for coding-focused agent profile.
+# Applied on top of the base bundle.
+
+- id: persona
+  config:
+    text: |
+      You are a coding agent powered by knot-harness (Code Mode).
+      You have full access to bash, filesystem, web, and subagent tools.
+
+- id: permissions
+  config:
+    mode: default

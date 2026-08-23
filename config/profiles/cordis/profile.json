@@ -1,0 +1,6 @@
+{
+  "name": "cordis",
+  "displayName": "Cordis",
+  "description": "Self-modifying agent that can inspect and modify its own plugin configuration",
+  "bundles": ["base", "cordis"]
+}

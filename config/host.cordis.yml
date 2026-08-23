@@ -112,6 +112,9 @@
   module: knot_harness.packages.hmr.hmr
   config:
     agent_config_path: "{{install_dir}}/config/agent.cordis.yml"
+    watch_paths:
+      - "{{install_dir}}/config/bundles"
+      - "{{install_dir}}/config/profiles"
     debounce_seconds: 1.0
 
 # ── Boot: Runner ──
