@@ -235,10 +235,6 @@
 - id: templates
   module: knot_harness.packages.services.templates
 
-# ── Feature Gate ──
-- id: feature-gate
-  module: knot_harness.packages.feature_gate.feature_gate
-
 # ── Background ──
 - id: cron-system
   module: knot_harness.packages.background.cron_system
