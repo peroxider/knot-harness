@@ -288,6 +288,7 @@ _BUILT_IN_AGENTS: list[AgentDefinition] = [
     EXPLORE_AGENT,
     PLAN_AGENT,
     VERIFICATION_AGENT,
+    FORK_AGENT,
 ]
 
 
