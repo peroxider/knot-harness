@@ -110,6 +110,12 @@
   module: knot_harness.packages.compaction.compact_service
 
 # ── Delegation ──
+- id: subagent-spawn
+  module: knot_harness.packages.subagent.subagent_spawn
+
+- id: subagent-fork
+  module: knot_harness.packages.subagent.subagent_fork
+
 - id: tool-subagent
   module: knot_harness.packages.subagent.tool_subagent
   config:
