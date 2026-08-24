@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import sys
+import time
 from typing import Any
 
 from python_cordis import Loader
@@ -155,6 +156,12 @@ class RunnerService:
 
         # --- Run ---
         if args.prompt:
+            # Use rich console if available for colored output
+            try:
+                rconsole = ctx.repl_console
+            except (AttributeError, KeyError):
+                rconsole = None
+
             # Subscribe to session events for streaming output
             def _on_cli_event(event: Any) -> None:
                 if event.type == "assistant/chunk":
@@ -162,17 +169,33 @@ class RunnerService:
                 elif event.type == "tool/result":
                     name = event.data.get("name", "unknown")
                     is_error = event.data.get("is_error", False)
-                    if is_error:
-                        print(f"\n  ⨯ {name} failed")
+                    if rconsole is not None:
+                        if is_error:
+                            rconsole.print(f"  [red]✗ {name} failed[/]")
+                        else:
+                            rconsole.print(f"  [green]✓ {name}[/]")
                     else:
-                        print(f"\n  ✓ {name}")
+                        if is_error:
+                            print(f"\n  ✗ {name} failed")
+                        else:
+                            print(f"\n  ✓ {name}")
 
             unsub = session.subscribe(_on_cli_event)
             try:
                 agent.send({"role": "user", "content": args.prompt})
-                print()  # blank line before response
+                if rconsole is not None:
+                    rconsole.print()
+                else:
+                    print()  # blank line before response
+                t0 = time.time()
                 reason = agent.run()
-                print(f"\n[{reason}]")
+                elapsed = time.time() - t0
+                if rconsole is not None:
+                    rconsole.print(
+                        f"  [dim][{reason}] ({elapsed:.1f}s)[/]"
+                    )
+                else:
+                    print(f"\n[{reason}] ({elapsed:.1f}s)")
             finally:
                 unsub()
         elif getattr(args, "tui", False):
@@ -186,7 +209,14 @@ class RunnerService:
                 print(f"TUI not available ({e}). Falling back to plain REPL.", file=sys.stderr)
                 self._run_repl(agent)
         else:
-            self._run_repl(agent)
+            # Try to use rich REPL if available
+            try:
+                repl_fn = ctx.repl
+                model = getattr(adapter, "model", "")
+                provider = getattr(adapter, "provider_name", "")
+                repl_fn(agent, session, model=str(model), provider=str(provider), workspace_root=str(args.cwd))
+            except (AttributeError, KeyError):
+                self._run_repl(agent)
 
         # --- Cleanup ---
         agent_loader.stop()

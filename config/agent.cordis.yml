@@ -459,6 +459,10 @@
   module: knot_harness.packages.infra.swarm
   disabled: true
 
+# ── REPL ──
+- id: repl
+  module: knot_harness.packages.repl.repl
+
 # ── CLI ──
 - id: cli-subcommands
   module: knot_harness.packages.cli.cli_subcommands

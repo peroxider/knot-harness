@@ -154,7 +154,7 @@ class REPLScreen(Screen):
             output = event.error
         transcript.add_tool_message(
             event.tool_name,
-            str(output)[:500] if output is not None else "",
+            str(output) if output is not None else "",
             is_error=event.is_error,
         )
 

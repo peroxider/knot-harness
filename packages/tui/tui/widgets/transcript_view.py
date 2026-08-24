@@ -2,6 +2,8 @@
 
 Renders the conversation transcript as a scrollable list of messages.
 Supports live streaming of assistant responses via chunked updates.
+The terminal REPL (RichRepl) handles full markdown rendering with syntax
+highlighting; the TUI relies on Textual CSS classes for styling.
 """
 
 from __future__ import annotations
@@ -32,7 +34,7 @@ class Transcript(VerticalScroll):
     def add_tool_message(self, tool_name: str, output: str, is_error: bool = False) -> None:
         css_class = "tool-error" if is_error else "tool-result"
         label = f"[{tool_name}]"
-        self._add_row(label, str(output)[:500], css_class)
+        self._add_row(label, str(output), css_class)
 
     def add_system_notice(self, text: str) -> None:
         self._add_row("system", text, "system-notice")
@@ -60,7 +62,13 @@ class Transcript(VerticalScroll):
         self.scroll_end(animate=False)
 
     def finish_streaming(self) -> None:
-        """Finalize the current streaming message."""
+        """Finalize the current streaming message and remove the raw text row.
+
+        The streaming row is removed so that add_assistant_message() can
+        add a properly markdown-rendered version without duplication.
+        """
+        if self._streaming_row is not None:
+            self._streaming_row.remove()
         self._streaming_row = None
         self._streaming_text = ""
 
