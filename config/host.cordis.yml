@@ -72,9 +72,9 @@
   module: knot_harness.packages.llm.llm_anthropic
   config:
     api_key: ""
-    model: "MiniMax-M3"
-    base_url: "https://api.minimaxi.com/anthropic"
-    auth_token: "REDACTED-MINIMAX-TOKEN"
+    model: ""
+    base_url: ""
+    auth_token: ""
 
 - id: llm-openai
   module: knot_harness.packages.llm.llm_openai
